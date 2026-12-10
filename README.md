@@ -58,3 +58,35 @@ Filter by region — Enter a region name, such as Europe, Asia, or Africa, to di
 Quit — Enter 3 to exit the application.
 
 The application also handles missing API keys, connection errors, invalid API responses, empty searches, and invalid menu selections.
+
+Data Cleaning Decisions
+
+Country Explorer includes a data-cleaning feature that prepares country information before exporting it to a CSV file.
+
+The application uses the following cleaning rules:
+
+Field
+
+Cleaning decision
+
+Country name
+
+Removes extra spaces and excludes records with missing or invalid names.
+
+Capital
+
+Removes extra spaces and replaces missing values with "Unknown".
+
+Region
+
+Removes extra spaces and replaces missing values with "Unknown".
+
+Population
+
+Converts values to integers and excludes missing, invalid, or negative values.
+
+The application uses Python's csv.DictWriter to export the cleaned records into countries.csv.
+
+The exported CSV contains four columns: country name, capital, region, and population.
+
+The CSV export feature is available through option 3 in the Country Explorer menu.
